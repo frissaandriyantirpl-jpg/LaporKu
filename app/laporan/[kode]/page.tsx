@@ -3,8 +3,6 @@ import { notFound } from "next/navigation";
 import { dukungLaporanAction } from "@/app/actions/laporan";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 
-export const dynamic = "force-dynamic";
-
 type DetailPageProps = {
   params: Promise<{
     kode: string;
