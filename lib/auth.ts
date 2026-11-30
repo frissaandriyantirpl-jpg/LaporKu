@@ -1,7 +1,7 @@
 import { cookies } from "next/headers";
 import crypto from "crypto";
 
-const COOKIE_NAME = "laporku_admin_session";
+export const COOKIE_NAME = "laporku_admin_session";
 
 function signToken(payload: string): string {
   const secret = process.env.SESSION_SECRET || "laporku-dev-secret-change-me";
@@ -10,6 +10,10 @@ function signToken(payload: string): string {
     .update(payload)
     .digest("hex");
   return `${payload}.${hmac}`;
+}
+
+export function createSessionToken(payload = `admin:${Date.now()}`): string {
+  return signToken(payload);
 }
 
 function verifyToken(token: string): boolean {
@@ -28,8 +32,7 @@ function verifyToken(token: string): boolean {
 }
 
 export async function createAdminSession() {
-  const payload = `admin:${Date.now()}`;
-  const signed = signToken(payload);
+  const signed = createSessionToken(`admin:${Date.now()}`);
   const cookieStore = await cookies();
   cookieStore.set(COOKIE_NAME, signed, {
     httpOnly: true,
