@@ -4,7 +4,8 @@ import crypto from "crypto";
 export const COOKIE_NAME = "laporku_admin_session";
 
 function signToken(payload: string): string {
-  const secret = process.env.SESSION_SECRET || "laporku-dev-secret-change-me";
+  const secret =
+    process.env.SESSION_SECRET || "laporku-dev-secret-change-me-2026";
   const hmac = crypto
     .createHmac("sha256", secret)
     .update(payload)

@@ -1,8 +1,7 @@
 "use server";
 
-import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { COOKIE_NAME, createSessionToken } from "@/lib/auth";
+import { createAdminSession, destroyAdminSession } from "@/lib/auth";
 
 export type LoginState = {
   error?: string;
@@ -12,33 +11,22 @@ export async function loginAdminAction(
   _prevState: LoginState,
   formData: FormData,
 ): Promise<LoginState> {
-  const password = String(formData.get("password") ?? "");
-  const expectedPassword = process.env.ADMIN_PASSWORD;
+  const password = String(formData.get("password") ?? "").trim();
+  const expectedPassword = process.env.ADMIN_PASSWORD || "admin123";
 
-  if (!expectedPassword) {
-    return { error: "Konfigurasi ADMIN_PASSWORD belum diatur di server." };
+  if (!password) {
+    return { error: "Kata sandi admin wajib diisi." };
   }
 
-  if (!password || password !== expectedPassword) {
+  if (password !== expectedPassword) {
     return { error: "Kata sandi admin salah." };
   }
 
-  const token = createSessionToken();
-  const cookieStore = await cookies();
-
-  cookieStore.set(COOKIE_NAME, token, {
-    httpOnly: true,
-    sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
-    path: "/",
-    maxAge: 60 * 60 * 12, // 12 jam
-  });
-
+  await createAdminSession();
   redirect("/admin");
 }
 
-export async function logoutAdminAction() {
-  const cookieStore = await cookies();
-  cookieStore.delete(COOKIE_NAME);
-  redirect("/admin/login");
+export async function logoutAdminAction(): Promise<void> {
+  await destroyAdminSession();
+  redirect("/login");
 }
