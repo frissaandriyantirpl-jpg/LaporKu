@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function Navbar() {
   return (
-    <header className="sticky top-0 z-30 border-b border-pink-100 bg-white/90 backdrop-blur">
+    <header className="sticky top-0 z-30 border-b border-pink-100 bg-white/95 backdrop-blur">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3.5">
         <Link href="/" className="flex items-center gap-2.5">
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#ec4899] font-bold text-white shadow-sm">
@@ -18,22 +18,22 @@ export default function Navbar() {
           </div>
         </Link>
 
-        <nav className="flex flex-wrap items-center gap-2 sm:gap-4 text-sm font-medium">
+        <nav className="flex flex-wrap items-center gap-1.5 sm:gap-3 text-sm font-medium">
           <Link
             href="/"
-            className="rounded-lg px-2.5 py-1.5 text-slate-600 transition hover:bg-pink-50 hover:text-pink-600"
+            className="rounded-lg px-2.5 py-1.5 text-slate-600 transition hover:bg-pink-50 hover:text-[#ec4899]"
           >
             Beranda
           </Link>
           <Link
             href="/laporan"
-            className="rounded-lg px-2.5 py-1.5 text-slate-600 transition hover:bg-pink-50 hover:text-pink-600"
+            className="rounded-lg px-2.5 py-1.5 text-slate-600 transition hover:bg-pink-50 hover:text-[#ec4899]"
           >
             Daftar Laporan
           </Link>
           <Link
             href="/lacak"
-            className="rounded-lg px-2.5 py-1.5 text-slate-600 transition hover:bg-pink-50 hover:text-pink-600"
+            className="rounded-lg px-2.5 py-1.5 text-slate-600 transition hover:bg-pink-50 hover:text-[#ec4899]"
           >
             Lacak Kode
           </Link>
@@ -44,10 +44,10 @@ export default function Navbar() {
             + Buat Laporan
           </Link>
           <Link
-            href="/login"
-            className="rounded-xl border border-pink-200 px-3 py-1.5 text-xs font-semibold text-pink-700 transition hover:bg-pink-50"
+            href="/admin"
+            className="rounded-xl border border-pink-200 bg-pink-50/60 px-3 py-1.5 text-xs font-semibold text-pink-700 transition hover:bg-pink-100"
           >
-            Admin
+            Panel Admin
           </Link>
         </nav>
       </div>

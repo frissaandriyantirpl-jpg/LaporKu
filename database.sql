@@ -121,6 +121,8 @@ for select
 to anon
 using (true);
 
+grant select on table public.kategori to anon;
+
 -- Untuk laporan: tidak ada policy untuk anon sehingga kunci publik tidak punya akses
 
 -- 6. DATA CONTOH FIKTIF (5 KATEGORI & 10 LAPORAN CAMPURAN STATUS)

@@ -28,5 +28,5 @@ export async function loginAdminAction(
 
 export async function logoutAdminAction(): Promise<void> {
   await destroyAdminSession();
-  redirect("/login");
+  redirect("/admin/login");
 }

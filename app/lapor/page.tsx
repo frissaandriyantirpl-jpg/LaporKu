@@ -1,7 +1,6 @@
-// app/lapor/page.tsx
 import Link from "next/link";
 import { Suspense } from "react";
-import { supabaseAdmin } from "@/lib/supabase-admin";
+import { supabase } from "@/lib/supabase";
 import FormLaporan from "@/components/form-laporan";
 
 export type KategoriItem = {
@@ -10,10 +9,14 @@ export type KategoriItem = {
 };
 
 async function LaporContent() {
-  const { data } = await supabaseAdmin
+  const { data, error } = await supabase
     .from("kategori")
     .select("id, nama")
     .order("nama", { ascending: true });
+
+  if (error) {
+    console.error("Gagal mengambil kategori:", error.message);
+  }
 
   const daftarKategori: KategoriItem[] = data ?? [];
 
@@ -29,6 +32,7 @@ async function LaporContent() {
               Buat Laporan Baru
             </h1>
           </div>
+
           <Link
             href="/"
             className="text-sm font-medium text-[#ec4899] hover:underline"
@@ -37,13 +41,19 @@ async function LaporContent() {
           </Link>
         </div>
 
-        {daftarKategori.length === 0 && (
+        {error && (
+          <div className="mb-4 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+            {error.code === "42501"
+              ? "Akses baca kategori belum diizinkan. Jalankan pembaruan izin kategori di database.sql melalui Supabase SQL Editor."
+              : "Gagal mengambil kategori dari database:"}
+            <p className="mt-1 font-semibold">{error.message}</p>
+          </div>
+        )}
+
+        {!error && daftarKategori.length === 0 && (
           <div className="mb-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800">
-            Kategori di database masih kosong. Buka{" "}
-            <Link href="/admin" className="font-semibold underline">
-              Panel Admin
-            </Link>{" "}
-            untuk menambah kategori terlebih dahulu.
+            Belum ada kategori yang ditemukan di database. Silakan periksa tabel
+            kategori di Supabase.
           </div>
         )}
 
